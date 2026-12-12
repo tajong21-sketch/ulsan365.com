@@ -409,8 +409,12 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 3);
           </div>
           <div className="h-px w-24 bg-slate-800 my-2"></div>
           <p className="text-[15px] md:text-[17px] font-medium text-white leading-relaxed max-w-lg break-keep mx-auto mt-2">
-            © {currentYear} 울산광역시 아시나요? All rights reserved. <br/>
+            © {currentYear} 울산 365 포탈정보. All rights reserved. <br/>
             본 웹사이트는 울산시의 생활, 복지, 경제 정보를 시민들에게 알기 쉽게 전달하는 비영리 공공안내 포털입니다.
+          </p>
+          <p className="text-[13px] md:text-[14px] font-medium text-slate-400 leading-relaxed max-w-lg break-keep mx-auto">
+            울산광역시 및 공공기관의 공식 사이트가 아닙니다. 정보는 공식 발표를 바탕으로 정리하며,
+            신청 전 공식 출처에서 최종 확인해 주세요.
           </p>
         </div>
       </footer>
