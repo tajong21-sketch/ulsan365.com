@@ -26,7 +26,7 @@ const categoryColorMap: Record<string, string> = { '복지': 'bg-rose-50/95 text
   '행사': 'bg-amber-50/95 text-amber-700 border-amber-200',
   '명소': 'bg-emerald-50/95 text-emerald-700 border-emerald-200', };
 
-export default function Home() { const latestPosts = getAllPosts().slice(0, 3);
+export default function Home() { const latestPosts = getAllPosts().slice(0, 11);
 
   // 6개의 바로가기 링크
   const shortcutCards = [
@@ -40,6 +40,10 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 3);
 
   const featuredVisuals = latestPosts.map((post) => ({ ...post,
     ...getPostVisuals(post), }));
+  // 섹션별 중복 방지: 히어로 0~2, TOP5 3~7, 최신 그리드 8~10
+  const heroVisuals = featuredVisuals.slice(0, 3);
+  const topVisuals = featuredVisuals.slice(3, 8);
+  const latestVisuals = featuredVisuals.slice(8, 11);
 
   const faqPreviewItems = [
     { question: '울산 청년월세 지원은 어디서 신청하나요?', category: '경제 정보' },
@@ -126,7 +130,7 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 3);
           </div>
 
           <div className="hidden lg:grid grid-cols-2 gap-3 self-stretch">
-            {featuredVisuals.map((item, index) => (
+            {heroVisuals.map((item, index) => (
               <Link
                 key={item.slug}
                 href={`/blog/${item.slug}`}
@@ -235,7 +239,7 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 3);
   </div>
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-    {featuredVisuals.slice(0,5).map((post, idx) => (
+    {topVisuals.map((post, idx) => (
       <Link
         key={post.slug}
         href={`/blog/${post.slug}`}
@@ -244,7 +248,7 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 3);
         <span className="w-8 h-8 rounded-full bg-[#0F1A2B] text-white text-[14px] font-black flex items-center justify-center">
           {idx + 1}
         </span>
-        <span className="font-bold text-[15px] text-[#0F1A2B] line-clamp-1 break-keep">
+        <span className="font-bold text-[15px] text-[#0F1A2B] line-clamp-2 leading-snug break-keep">
           {post.title}
         </span>
       </Link>
@@ -261,9 +265,9 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 3);
             </Link>
           </div>
 
-          {featuredVisuals.length > 0 ? (
+          {latestVisuals.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {featuredVisuals.map((post) => { const { heroImage, fallbackImage, badgeClass, overlayClass } = post;
+              {latestVisuals.map((post) => { const { heroImage, fallbackImage, badgeClass, overlayClass } = post;
 
                 return (
                   <Link
