@@ -4,7 +4,6 @@ import { getAllPosts } from '../lib/posts';
 import { getPostVisuals } from '../lib/postVisuals';
 import { absoluteUrl } from '../lib/site';
 import AppSection from '../components/AppList';
-import CoupangBanner from '../components/CoupangBanner';
 import GoogleAdSlot from '../components/GoogleAdSlot';
 import SafeImage from '../components/SafeImage';
 import HomeNoticePopup from '../components/HomeNoticePopup';
@@ -26,7 +25,10 @@ const categoryColorMap: Record<string, string> = { '복지': 'bg-rose-50/95 text
   '행사': 'bg-amber-50/95 text-amber-700 border-amber-200',
   '명소': 'bg-emerald-50/95 text-emerald-700 border-emerald-200', };
 
-export default function Home() { const latestPosts = getAllPosts().slice(0, 11);
+export default function Home() { const allPosts = getAllPosts();
+  const activePosts = allPosts.filter((post) => !post.isExpired);
+  const expiredPosts = allPosts.filter((post) => post.isExpired).slice(0, 3);
+  const latestPosts = activePosts.slice(0, 11);
 
   // 6개의 바로가기 링크
   const shortcutCards = [
@@ -83,7 +85,20 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 11);
     return `${year}년 ${month}월 ${day}일`; };
 
   const currentYear = new Date().getFullYear();
-  const latestDisplayDate = latestPosts[0] ? formatDisplayDate(latestPosts[0].date) : '';
+  const latestDateByCategory: Record<string, string> = {};
+  for (const post of activePosts) {
+    if (!latestDateByCategory[post.category]) latestDateByCategory[post.category] = formatDisplayDate(post.date);
+  }
+  const deadlineBadge = (post: { deadline?: string | null; isExpired?: boolean }) => {
+    if (post.isExpired) return '접수 종료';
+    if (!post.deadline) return null;
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+    const days = Math.round((new Date(`${post.deadline}T00:00:00+09:00`).getTime() - new Date(`${today}T00:00:00+09:00`).getTime()) / 86400000);
+    if (days < 0) return '접수 종료';
+    if (days === 0) return '오늘 마감';
+    if (days <= 7) return `마감 D-${days}`;
+    return null;
+  };
 
   return (
     <main className="min-h-screen bg-[#F5F7FA] text-[#1F2937] font-sans selection:bg-[#C9A857]/30">
@@ -211,9 +226,9 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 11);
                   <div className={`inline-flex h-[34px] items-center rounded-lg px-2.5 py-1 text-[14px] md:text-[16px] font-extrabold border ${badgeStyle} transition-colors group-hover:border-[#C9A857]/50`}>
                     {item.category}
                   </div>
-                  {latestDisplayDate ? (
+                  {latestDateByCategory[categoryKey] ? (
                     <span className="inline-flex h-[34px] items-center px-0.5 text-[12px] md:text-[13px] font-extrabold text-slate-500">
-                      {latestDisplayDate}
+                      {latestDateByCategory[categoryKey]}
                     </span>
                   ) : null}
                 </div>
@@ -303,7 +318,7 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 11);
                           <div className="text-[12px] text-slate-500 font-bold bg-slate-100 px-2.5 py-0.5 rounded-full w-fit">
                             📅 {post.date}
                           </div>
-                          <span className="text-[10px] font-black tracking-[0.18em] text-[#C9A857] uppercase"></span>
+                          {deadlineBadge(post) ? (<span className="text-[11px] font-black text-white bg-rose-600 px-2.5 py-0.5 rounded-full">{deadlineBadge(post)}</span>) : null}
                         </div>
 
                         <h3 className="text-[20px] md:text-[22px] font-black text-[#1F2937] mb-1.5 group-hover:text-[#C9A857] transition-colors line-clamp-2 leading-snug break-keep shrink-0">
@@ -344,6 +359,25 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 11);
             </Link>
           </div>
         </section>
+
+
+        {expiredPosts.length > 0 ? (
+          <section aria-label="접수 종료된 정보">
+            <div className="flex justify-between items-end mb-4 border-b border-slate-300 pb-3">
+              <h2 className="text-[20px] md:text-[24px] font-bold text-slate-500 tracking-tight">접수 종료된 정보</h2>
+              <span className="text-[13px] font-bold text-slate-400">마감이 지난 안내입니다</span>
+            </div>
+            <div className="flex flex-col gap-2.5">
+              {expiredPosts.map((post) => (
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white/70 px-4 py-3 opacity-75 hover:opacity-100 hover:border-[#C9A857] transition-all">
+                  <span className="shrink-0 rounded-full bg-slate-500 px-2.5 py-1 text-[11px] font-black text-white">접수 종료</span>
+                  <span className="font-bold text-[15px] text-slate-600 line-clamp-1 break-keep">{post.title}</span>
+                  {post.deadline ? <span className="ml-auto shrink-0 text-[12px] font-bold text-slate-400">{formatDisplayDate(post.deadline)} 마감</span> : null}
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* 4. FAQ 미리보기 섹션 */}
         <section>
@@ -393,8 +427,24 @@ export default function Home() { const latestPosts = getAllPosts().slice(0, 11);
           </div>
         </section>
 
-        {/* 쿠팡 파트너스 배너 추가 */}
-        <CoupangBanner variant="default" topic="생활" />
+        <section aria-label="생활 준비물 추천" className="bg-white border-[2px] border-[#0F1A2B] rounded-2xl p-5 shadow-sm">
+          <div className="flex items-center justify-between mb-1">
+            <h2 className="text-[20px] md:text-[24px] font-black text-[#0F1A2B]">생활 준비물</h2>
+            <span className="rounded-full bg-[#FFF7E1] px-2.5 py-1 text-[11px] font-black tracking-[0.16em] text-[#8A6A1F] uppercase">광고 · Partner Link</span>
+          </div>
+          <p className="text-[13px] md:text-[14px] text-slate-500 font-[600] mb-4">이 영역의 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <a href="https://link.coupang.com/a/jsELAOGo20" target="_blank" rel="noopener noreferrer sponsored" className="rounded-xl border border-slate-200 px-4 py-4 hover:border-[#C9A857] hover:bg-slate-50 transition-all">
+              <span className="block text-[16px] font-black text-[#0F1A2B]">싱크대 냄새차단 트랩 보기 →</span>
+              <span className="mt-1 block text-[14px] text-slate-500">배수구 냄새가 올라올 때 확인하는 생활템</span>
+            </a>
+            <a href="https://link.coupang.com/a/jsEMPXx7fM" target="_blank" rel="noopener noreferrer sponsored" className="rounded-xl border border-slate-200 px-4 py-4 hover:border-[#C9A857] hover:bg-slate-50 transition-all">
+              <span className="block text-[16px] font-black text-[#0F1A2B]">실리콘 소분 트레이 보기 →</span>
+              <span className="mt-1 block text-[14px] text-slate-500">국물·찌개를 한 끼씩 나눠 얼릴 때 쓰는 소분템</span>
+            </a>
+          </div>
+        </section>
+
       </div>
 
       {/* 앱 추천 섹션 추가 */}
