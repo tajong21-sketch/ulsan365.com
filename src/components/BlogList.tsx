@@ -15,12 +15,14 @@ interface PostMeta { slug: string;
   summary: string;
   category: string;
   tags: string[];
-  thumbnailUrl?: string | null; }
+  thumbnailUrl?: string | null;
+  deadline?: string | null;
+  isExpired?: boolean; }
 
 // 실제 리스트를 보여주는 내부 컴포넌트
 function BlogListContent({ allPosts }: { allPosts: PostMeta[] }) { const searchParams = useSearchParams();
   const categoryFilter = searchParams.get('category') || '';
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
   const [currentPage, setCurrentPage] = useState(1);
 
   const posts = useMemo(() => { const normalized = searchTerm.trim().toLowerCase();
@@ -54,6 +56,14 @@ function BlogListContent({ allPosts }: { allPosts: PostMeta[] }) { const searchP
           {displayTitle}
         </h1>
         <p className="text-slate-500 font-medium">{displaySubtitle}</p>
+        <form role="search" className="mt-4 flex max-w-xl items-center gap-2" onSubmit={(e) => e.preventDefault()}>
+          <label className="sr-only" htmlFor="blog-search">글 검색</label>
+          <input id="blog-search" type="search" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="청년월세, 야간약국, 대형폐기물"
+            className="h-12 flex-1 rounded-xl border-2 border-[#0F1A2B] bg-white px-4 text-[16px] font-semibold text-[#0F1A2B] placeholder:text-slate-400 focus:border-[#C9A857] focus:outline-none" />
+          {searchTerm ? (<button type="button" onClick={() => setSearchTerm('')} className="h-12 rounded-xl border border-slate-300 px-4 font-bold text-slate-600">지우기</button>) : null}
+        </form>
+        {searchTerm ? (<p className="mt-2 text-[14px] font-bold text-slate-500">‘{searchTerm}’ 검색 결과 {posts.length}건</p>) : null}
       </div>
 
       {posts.length === 0 ? (
@@ -67,7 +77,7 @@ function BlogListContent({ allPosts }: { allPosts: PostMeta[] }) { const searchP
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {featuredPosts.map((post) => { 
                 const { heroImage, fallbackImage, badgeClass, overlayClass } = getPostVisuals(post);
-                const promoText =
+                const promoText = post.isExpired ? '접수 종료' :
                   post.category === '복지' ? '놓치면 손해' :
                   post.category === '생활' ? '오늘 꼭 확인' :
                   post.category === '행사' ? '이번 주 추천' :
