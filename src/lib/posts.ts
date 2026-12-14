@@ -16,6 +16,8 @@ export type PostMeta = {
   contentExcerpt?: string; // 본문 미리보기 (5줄 정도 용도)
   summaryBox?: string; // 핵심 요약 박스 내용 추출
   thumbnailUrl?: string | null; // 본문 첫 이미지 URL
+  deadline?: string | null; // 신청·접수 마감일 (YYYY-MM-DD, 확인 가능한 경우만)
+  isExpired?: boolean; // 마감일이 지난 글인지
 };
 
 export type Post = PostMeta & {
@@ -44,6 +46,32 @@ function normalizeCategory(category: unknown): string {
   if (value.includes('명소') || value.includes('관광')) return '명소';
 
   return value || '기타';
+}
+
+
+// 오늘 날짜(한국 시간 기준 YYYY-MM-DD)
+export function todayKst(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+}
+
+// frontmatter 또는 제목·요약에서 마감일을 추출한다. 확인이 안 되면 null.
+function extractDeadline(data: Record<string, unknown>, title: string, summary: string, postDate: string): string | null {
+  const fm = data.deadline || data.endDate || data.applyDeadline || data.마감일;
+  if (fm) {
+    const v = formatDate(fm).slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  }
+  const text = `${title} ${summary}`;
+  const iso = text.match(/(\d{4})-(\d{1,2})-(\d{1,2})\s*(?:까지|마감)/);
+  if (iso) return `${iso[1]}-${iso[2].padStart(2, '0')}-${iso[3].padStart(2, '0')}`;
+  const m = text.match(/(\d{1,2})월\s*(\d{1,2})일\s*(?:까지|마감)/);
+  if (!m) return null;
+  const postYear = Number((postDate || '').slice(0, 4)) || new Date().getFullYear();
+  const postMonth = Number((postDate || '').slice(5, 7)) || 1;
+  const month = Number(m[1]);
+  // 12월에 쓴 글의 1월 마감은 다음 해로 본다
+  const year = month < postMonth - 6 ? postYear + 1 : postYear;
+  return `${year}-${String(month).padStart(2, '0')}-${String(Number(m[2])).padStart(2, '0')}`;
 }
 
 // 모든 블로그 글의 메타 정보를 가져오는 함수 (목록 페이지에서 사용)
@@ -88,8 +116,11 @@ export function getAllPosts(): PostMeta[] {
         const imgMatch = content.match(/<img[^>]+src=["']([^"']+)["']/i) || content.match(/!\[.*?\]\((.*?)\)/);
         const thumbnailUrl = imgMatch ? imgMatch[1] : null;
 
+        const deadline = extractDeadline(data, String(data.title || ''), String(data.summary || data.description || ''), formatDate(data.date));
         return {
           slug,
+          deadline,
+          isExpired: deadline ? deadline < todayKst() : false,
           title: String(data.title || '제목 없음'),
           date: formatDate(data.date),
           summary: String(data.summary || data.description || ''),
@@ -143,8 +174,11 @@ export function getPostBySlug(slug: string): Post | null {
   const rawText = content.replace(/[#*>\-`]/g, '').replace(/\s+/g, ' ').trim();
   const contentExcerpt = rawText ? `${rawText.slice(0, 160)}...` : '';
 
+  const deadline = extractDeadline(data, String(data.title || ''), String(data.summary || data.description || ''), formatDate(data.date));
   return {
     slug,
+    deadline,
+    isExpired: deadline ? deadline < todayKst() : false,
     title: data.title || '제목 없음',
     date: formatDate(data.date),
     summary: data.summary || data.description || '',
