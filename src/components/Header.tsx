@@ -83,14 +83,14 @@ function HeaderInner() {
             );
           })}
 
-          <form action="/blog" method="get" role="search" className="ml-1 hidden xl:flex items-center">
+          <form action="/blog" method="get" role="search" className="ml-1 hidden lg:flex items-center">
             <label className="sr-only" htmlFor="site-search">사이트 내부 검색</label>
             <input
               id="site-search"
               name="q"
               type="search"
-              placeholder="청년월세, 야간약국, 대형폐기물"
-              className="h-11 w-52 rounded-full border border-slate-600 bg-white/10 px-4 text-[14px] font-semibold text-white placeholder:text-slate-400 focus:border-[#C9A857] focus:outline-none"
+              placeholder="검색어 입력"
+              className="h-11 w-36 xl:w-52 rounded-full border border-slate-600 bg-white/10 px-4 text-[14px] font-semibold text-white placeholder:text-slate-400 focus:border-[#C9A857] focus:outline-none"
             />
             <button
               type="submit"
@@ -107,7 +107,7 @@ function HeaderInner() {
             href="/blog"
             title="사이트 내부 검색"
             aria-label="사이트 내부 검색"
-            className="ml-1 relative inline-flex h-11 w-11 md:h-12 md:w-12 xl:hidden items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,224,138,0.22),rgba(21,32,51,0.96)_58%)] text-[#FFE08A] shadow-[0_0_18px_rgba(201,168,87,0.28),0_8px_20px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#FFF4BF]"
+            className="ml-1 relative inline-flex h-11 w-11 md:h-12 md:w-12 hidden items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,224,138,0.22),rgba(21,32,51,0.96)_58%)] text-[#FFE08A] shadow-[0_0_18px_rgba(201,168,87,0.28),0_8px_20px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#FFF4BF]"
           >
             <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -115,6 +115,9 @@ function HeaderInner() {
           </Link>
         </nav>
 
+        <Link href="/blog" title="사이트 내부 검색" aria-label="사이트 내부 검색" className="lg:hidden ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full text-[#FFE08A]">
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        </Link>
         {/* 모바일 햄버거 버튼 */}
         <button
           className="lg:hidden p-2 text-slate-300 hover:text-[#C9A857] focus:outline-none transition-colors"
