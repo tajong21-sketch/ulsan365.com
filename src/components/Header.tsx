@@ -83,21 +83,36 @@ function HeaderInner() {
             );
           })}
 
-          <a
-            href="https://www.google.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="구글 첫 화면 열기"
-            aria-label="구글 첫 화면 열기"
-            className="ml-1 relative inline-flex h-11 w-11 md:h-12 md:w-12 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,224,138,0.22),rgba(21,32,51,0.96)_58%)] text-[#FFE08A] shadow-[0_0_18px_rgba(201,168,87,0.28),0_8px_20px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[radial-gradient(circle_at_30%_30%,rgba(255,240,180,0.34),rgba(26,41,66,1)_58%)] hover:text-[#FFF4BF] hover:shadow-[0_0_26px_rgba(255,224,138,0.45),0_12px_28px_rgba(0,0,0,0.24)]"
+          <form action="/blog" method="get" role="search" className="ml-1 hidden xl:flex items-center">
+            <label className="sr-only" htmlFor="site-search">사이트 내부 검색</label>
+            <input
+              id="site-search"
+              name="q"
+              type="search"
+              placeholder="청년월세, 야간약국, 대형폐기물"
+              className="h-11 w-52 rounded-full border border-slate-600 bg-white/10 px-4 text-[14px] font-semibold text-white placeholder:text-slate-400 focus:border-[#C9A857] focus:outline-none"
+            />
+            <button
+              type="submit"
+              title="사이트 내부 검색"
+              aria-label="사이트 내부 검색"
+              className="relative -ml-11 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#FFE08A] transition-colors hover:text-[#FFF4BF]"
+            >
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+          </form>
+          <Link
+            href="/blog"
+            title="사이트 내부 검색"
+            aria-label="사이트 내부 검색"
+            className="ml-1 relative inline-flex h-11 w-11 md:h-12 md:w-12 xl:hidden items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,224,138,0.22),rgba(21,32,51,0.96)_58%)] text-[#FFE08A] shadow-[0_0_18px_rgba(201,168,87,0.28),0_8px_20px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#FFF4BF]"
           >
-            <span className="absolute right-1 top-1 text-[10px] text-[#FFF4BF] drop-shadow-[0_0_6px_rgba(255,224,138,0.8)] animate-[pulse_1.2s_ease-in-out_infinite]">
-              ✨
-            </span>
-            <svg className="w-5.5 h-5.5 md:w-6.5 md:h-6.5 animate-[pulse_1.4s_ease-in-out_infinite] drop-shadow-[0_0_8px_rgba(255,224,138,0.5)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
-          </a>
+          </Link>
         </nav>
 
         {/* 모바일 햄버거 버튼 */}
@@ -121,6 +136,17 @@ function HeaderInner() {
       {/* 모바일 전체 화면 메뉴 (오버레이 스타일) */}
       <div className={`fixed inset-0 top-[72px] bg-[#0F1A2B] z-40 transition-all duration-300 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
         <div className="flex flex-col py-8 px-6 gap-2 h-full overflow-y-auto pb-20">
+          <form action="/blog" method="get" role="search" className="mb-4 flex items-center gap-2">
+            <label className="sr-only" htmlFor="site-search-mobile">사이트 내부 검색</label>
+            <input
+              id="site-search-mobile"
+              name="q"
+              type="search"
+              placeholder="청년월세, 야간약국, 대형폐기물"
+              className="h-12 flex-1 rounded-xl border border-slate-600 bg-white/10 px-4 text-[16px] font-semibold text-white placeholder:text-slate-400 focus:border-[#C9A857] focus:outline-none"
+            />
+            <button type="submit" className="h-12 rounded-xl bg-[#C9A857] px-4 text-[16px] font-black text-[#0F1A2B]">검색</button>
+          </form>
           {menuItems.map((item, idx) => (
             <div key={idx} className="flex flex-col">
               <div className={`py-4 text-[20px] font-bold border-b border-slate-800/50 flex justify-between items-center group active:text-[#C9A857] ${item.highlight ? 'text-[#C9A857]' : 'text-white'}`}>
