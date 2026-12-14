@@ -379,6 +379,25 @@ export default function Home() { const allPosts = getAllPosts();
           </section>
         ) : null}
 
+        <section aria-label="생활 준비물 추천" className="bg-white border-[2px] border-[#0F1A2B] rounded-2xl p-5 shadow-sm">
+          <div className="flex items-center justify-between mb-1">
+            <h2 className="text-[20px] md:text-[24px] font-black text-[#0F1A2B]">생활 준비물</h2>
+            <span className="rounded-full bg-[#FFF7E1] px-2.5 py-1 text-[11px] font-black tracking-[0.16em] text-[#8A6A1F] uppercase">광고 · Partner Link</span>
+          </div>
+          <p className="text-[13px] md:text-[14px] text-slate-500 font-[600] mb-4">이 영역의 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <a href="https://link.coupang.com/a/jsELAOGo20" target="_blank" rel="noopener noreferrer sponsored" className="rounded-xl border border-slate-200 px-4 py-4 hover:border-[#C9A857] hover:bg-slate-50 transition-all">
+              <span className="block text-[16px] font-black text-[#0F1A2B]">싱크대 냄새차단 트랩 보기 →</span>
+              <span className="mt-1 block text-[14px] text-slate-500">배수구 냄새가 올라올 때 확인하는 생활템</span>
+            </a>
+            <a href="https://link.coupang.com/a/jsEMPXx7fM" target="_blank" rel="noopener noreferrer sponsored" className="rounded-xl border border-slate-200 px-4 py-4 hover:border-[#C9A857] hover:bg-slate-50 transition-all">
+              <span className="block text-[16px] font-black text-[#0F1A2B]">실리콘 소분 트레이 보기 →</span>
+              <span className="mt-1 block text-[14px] text-slate-500">국물·찌개를 한 끼씩 나눠 얼릴 때 쓰는 소분템</span>
+            </a>
+          </div>
+        </section>
+
+
         {/* 4. FAQ 미리보기 섹션 */}
         <section>
           <div className="flex justify-between items-end mb-6 border-b-[2px] border-[#0F1A2B] pb-4">
@@ -424,24 +443,6 @@ export default function Home() { const allPosts = getAllPosts();
             <Link href="/qna" className="inline-block bg-white border border-slate-300 text-[#1F2937] font-[600] py-3 px-6 rounded-[8px] hover:bg-slate-50 transition-colors w-full shadow-sm">
               FAQ 전체 보기
             </Link>
-          </div>
-        </section>
-
-        <section aria-label="생활 준비물 추천" className="bg-white border-[2px] border-[#0F1A2B] rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-1">
-            <h2 className="text-[20px] md:text-[24px] font-black text-[#0F1A2B]">생활 준비물</h2>
-            <span className="rounded-full bg-[#FFF7E1] px-2.5 py-1 text-[11px] font-black tracking-[0.16em] text-[#8A6A1F] uppercase">광고 · Partner Link</span>
-          </div>
-          <p className="text-[13px] md:text-[14px] text-slate-500 font-[600] mb-4">이 영역의 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <a href="https://link.coupang.com/a/jsELAOGo20" target="_blank" rel="noopener noreferrer sponsored" className="rounded-xl border border-slate-200 px-4 py-4 hover:border-[#C9A857] hover:bg-slate-50 transition-all">
-              <span className="block text-[16px] font-black text-[#0F1A2B]">싱크대 냄새차단 트랩 보기 →</span>
-              <span className="mt-1 block text-[14px] text-slate-500">배수구 냄새가 올라올 때 확인하는 생활템</span>
-            </a>
-            <a href="https://link.coupang.com/a/jsEMPXx7fM" target="_blank" rel="noopener noreferrer sponsored" className="rounded-xl border border-slate-200 px-4 py-4 hover:border-[#C9A857] hover:bg-slate-50 transition-all">
-              <span className="block text-[16px] font-black text-[#0F1A2B]">실리콘 소분 트레이 보기 →</span>
-              <span className="mt-1 block text-[14px] text-slate-500">국물·찌개를 한 끼씩 나눠 얼릴 때 쓰는 소분템</span>
-            </a>
           </div>
         </section>
 
