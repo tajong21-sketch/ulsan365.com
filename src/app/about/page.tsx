@@ -41,8 +41,8 @@ ABOUT ULSAN 365
           </h2>
           <div className="space-y-6 text-[16px] md:text-[18px] text-slate-600 leading-loose break-keep">
             <p>
-              안녕하세요! <strong>울산 365 포탈정보</strong>는 울산광역시 시민들의 더 나은 일상을 위해 만들어진 
-              <span className="text-[#0F1A2B] font-bold"> 생활 밀착형 공공 정보 안내 포털</span>입니다.
+              안녕하세요! <strong>울산 365 포탈정보</strong>는 울산광역시 시민들의 더 나은 일상을 위해 만들어진{' '}
+              <span className="text-[#0F1A2B] font-bold">생활 밀착형 공공 정보 안내 포털</span>입니다.
             </p>
             <p>
               시청이나 관공서 홈페이지의 방대한 정보와 복잡한 메뉴 속에서 헤매셨나요? 우리 포털은 
@@ -58,10 +58,10 @@ ABOUT ULSAN 365
             </p>
             <div className="mt-6 text-right space-y-2">
               <p className="text-[16px] text-slate-500 leading-relaxed font-medium">
-                울산을 사랑하는 모든 시민들께 감사드립 니다.<br />
+                울산을 사랑하는 모든 시민들께 감사드립니다.<br />
                 앞으로도 더 나은 정보로 찾아뵙겠습니다.
               </p>
-              <p className="text-[18px] font-bold text-[#0F1A2B]">— 울산 365 포탈정보 일동직원 드림.</p>
+              <p className="text-[18px] font-bold text-[#0F1A2B]">— 울산 365 포탈정보 일동 드림.</p>
             </div>
           </div>
         </div>
@@ -102,6 +102,42 @@ ABOUT ULSAN 365
             <h3 className="text-[17px] font-bold text-[#0F1A2B] mb-2">빠른 업데이트</h3>
             <p className="text-slate-500 text-[13px] leading-relaxed break-keep">
               365일 새로운 소식을 가장 빠르게 전달해 놓치는 혜택이 없도록 지원합니다.
+            </p>
+          </div>
+        </div>
+
+        {/* 운영 안내 */}
+        <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-[2px] border-slate-200">
+          <h2 className="text-[24px] font-bold text-[#0F1A2B] mb-5 flex items-center gap-3">
+            <span className="w-8 h-1 bg-[#C9A857] rounded-full"></span>
+            운영 안내
+          </h2>
+          <div className="space-y-4 text-[15px] md:text-[17px] text-slate-600 leading-loose break-keep">
+            <p>
+              <strong className="text-[#0F1A2B]">운영 주체</strong> — 울산 365 포탈정보는
+              울산 시민이 운영하는 비영리 공공안내 포털입니다.
+              <strong className="text-[#0F1A2B]"> 울산광역시 및 공공기관의 공식 사이트가 아닙니다.</strong>
+            </p>
+            <p>
+              <strong className="text-[#0F1A2B]">정보 출처</strong> — 각 글은 울산광역시와
+              구·군, 공공기관의 공식 발표와 공고를 바탕으로 정리하며, 글마다 공식 출처 링크를 함께 안내합니다.
+              신청 자격·금액·기간 같은 핵심 조건은 반드시 공식 출처에서 한 번 더 확인해 주세요.
+            </p>
+            <p>
+              <strong className="text-[#0F1A2B]">수정 정책</strong> — 내용이 바뀌거나 오류가 확인되면
+              해당 글을 수정하고, 마감된 정보는 마감 상태를 표시합니다.
+              잘못된 내용을 발견하시면 문의·제보를 통해 알려주세요.
+            </p>
+            <p>
+              <strong className="text-[#0F1A2B]">문의·제보</strong> —{' '}
+              <Link href="/inquiry" className="font-bold text-[#0F1A2B] underline decoration-[#C9A857] decoration-2 underline-offset-4">
+                문의·제보 페이지
+              </Link>
+              에서 접수하거나,{' '}
+              <a href="mailto:help@asinayo.org" className="font-bold text-[#0F1A2B] underline decoration-[#C9A857] decoration-2 underline-offset-4">
+                help@asinayo.org
+              </a>
+              로 메일을 보내 주세요.
             </p>
           </div>
         </div>
