@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '이메일 무단수집 거부 | 아시나요 울산',
+  title: '이메일 무단수집 거부 | 울산365',
   robots: { index: false },
 };
 

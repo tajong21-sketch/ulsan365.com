@@ -18,7 +18,7 @@ const normalizeTopic = (topic?: string) => {
 };
 
 export default function CoupangBanner({ variant = 'default', topic = 'default' }: CoupangBannerProps) {
-  const partnerId = process.env.NEXT_PUBLIC_COUPANG_PARTNER_ID;
+  const partnerId = process.env.NEXT_PUBLIC_COUPANG_PARTNER_ID || 'naealnial';
 
   // 파트너스 아이디가 없거나 아직 입력되지 않은 상태이면 렌더링하지 않음
   if (!partnerId || partnerId === '나중에_입력') {
@@ -49,27 +49,27 @@ export default function CoupangBanner({ variant = 'default', topic = 'default' }
   const topicKey = normalizeTopic(topic);
   const topicMap = {
     default: {
-      href: process.env.NEXT_PUBLIC_COUPANG_LINK_DEFAULT || 'https://www.coupang.com/np/search?q=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88',
+      href: process.env.NEXT_PUBLIC_COUPANG_LINK_DEFAULT || 'https://link.coupang.com/a/jsELAOGo20',
       emphasis: styleMap[variant].emphasis,
     },
     welfare: {
-      href: process.env.NEXT_PUBLIC_COUPANG_LINK_WELFARE || 'https://www.coupang.com/np/search?q=%EC%9C%A1%EC%95%84%EC%9A%A9%ED%92%88',
+      href: process.env.NEXT_PUBLIC_COUPANG_LINK_WELFARE || 'https://link.coupang.com/a/jsELAOGo20',
       emphasis: '유아가습기·보습템 추천 →',
     },
     economy: {
-      href: process.env.NEXT_PUBLIC_COUPANG_LINK_ECONOMY || 'https://www.coupang.com/np/search?q=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88+%ED%95%A0%EC%9D%B8',
+      href: process.env.NEXT_PUBLIC_COUPANG_LINK_ECONOMY || 'https://link.coupang.com/a/jsELAOGo20+%ED%95%A0%EC%9D%B8',
       emphasis: '핫팩·난방 특가 보기 →',
     },
     life: {
-      href: process.env.NEXT_PUBLIC_COUPANG_LINK_LIFE || 'https://www.coupang.com/np/search?q=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88',
+      href: process.env.NEXT_PUBLIC_COUPANG_LINK_LIFE || 'https://link.coupang.com/a/jsELAOGo20',
       emphasis: '가습·방한 준비용품 →',
     },
     event: {
-      href: process.env.NEXT_PUBLIC_COUPANG_LINK_EVENT || 'https://www.coupang.com/np/search?q=%ED%94%BC%ED%81%AC%EB%8B%89%20%EC%9A%A9%ED%92%88',
+      href: process.env.NEXT_PUBLIC_COUPANG_LINK_EVENT || 'https://link.coupang.com/a/jsELAOGo20',
       emphasis: '단풍·겨울나들이 준비물 →',
     },
     attraction: {
-      href: process.env.NEXT_PUBLIC_COUPANG_LINK_ATTRACTION || 'https://www.coupang.com/np/search?q=%EC%97%AC%ED%96%89%20%EC%9A%A9%ED%92%88',
+      href: process.env.NEXT_PUBLIC_COUPANG_LINK_ATTRACTION || 'https://link.coupang.com/a/jsELAOGo20',
       emphasis: '장갑·목도리 추천 →',
     },
   } as const;
@@ -82,7 +82,7 @@ export default function CoupangBanner({ variant = 'default', topic = 'default' }
       <a
         href={currentTopic.href}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener noreferrer sponsored"
         className="block bg-white border-[2px] border-[#0F1A2B] rounded-[16px] shadow-sm hover:shadow-md hover:border-[#C9A857] hover:-translate-y-1 transition-all overflow-hidden group"
       >
         <div className={currentStyle.inner}>
@@ -108,7 +108,7 @@ export default function CoupangBanner({ variant = 'default', topic = 'default' }
           <div className="text-[14px] md:text-[15px] text-slate-500 font-[600] text-center md:text-right leading-relaxed mt-2 md:mt-0 border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
             이 포스팅은 쿠팡 파트너스 활동의 일환으로,<br />
             이에 따른 일정액의 수수료를 제공받습니다.<br />
-            수익금은 <strong className="text-[#C9A857] text-[16px] md:text-[17px] font-extrabold">울산 365 포탈정보</strong> 서비스 운영비로 사용됩니다.
+            수익금은 <strong className="text-[#C9A857] text-[16px] md:text-[17px] font-extrabold">울산365</strong> 서비스 운영비로 사용됩니다.
           </div>
         </div>
       </a>

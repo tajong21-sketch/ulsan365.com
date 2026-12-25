@@ -4,8 +4,8 @@ import CoupangBanner from '@/components/CoupangBanner';
 import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: '울산 365 포탈정보 소개 | 울산 생활정보 포털',
-  description: '울산 365 포탈정보가 어떤 목적과 기준으로 울산 생활정보를 정리하는지 소개합니다.',
+  title: '울산365 소개 | 울산 생활정보 포털',
+  description: '울산365가 어떤 목적과 기준으로 울산 생활정보를 정리하는지 소개합니다.',
   alternates: {
     canonical: absoluteUrl('/about'),
   },
@@ -27,7 +27,7 @@ ABOUT ULSAN 365
             매일이 특별해지는 공간
           </h1>
           <p className="text-slate-300 text-[18px] md:text-[20px] font-medium max-w-2xl mt-2 leading-relaxed break-keep">
-울산 365 포탈정보에서 내 일상에 꼭 필요한 생활 정보를 놓치지 마세요.
+울산365에서 내 일상에 꼭 필요한 생활 정보를 놓치지 마세요.
           </p>
         </div>
       </section>
@@ -37,11 +37,11 @@ ABOUT ULSAN 365
         <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-[2px] border-[#0F1A2B]">
           <h2 className="text-[28px] font-bold text-[#0F1A2B] mb-6 flex items-center gap-3">
             <span className="w-8 h-1 bg-[#C9A857] rounded-full"></span>
-            울산 365 포탈정보
+            울산365
           </h2>
           <div className="space-y-6 text-[16px] md:text-[18px] text-slate-600 leading-loose break-keep">
             <p>
-              안녕하세요! <strong>울산 365 포탈정보</strong>는 울산광역시 시민들의 더 나은 일상을 위해 만들어진{' '}
+              안녕하세요! <strong>울산365</strong>는 울산광역시 시민들의 더 나은 일상을 위해 만들어진{' '}
               <span className="text-[#0F1A2B] font-bold">생활 밀착형 공공 정보 안내 포털</span>입니다.
             </p>
             <p>
@@ -61,7 +61,7 @@ ABOUT ULSAN 365
                 울산을 사랑하는 모든 시민들께 감사드립니다.<br />
                 앞으로도 더 나은 정보로 찾아뵙겠습니다.
               </p>
-              <p className="text-[18px] font-bold text-[#0F1A2B]">— 울산 365 포탈정보 일동 드림.</p>
+              <p className="text-[18px] font-bold text-[#0F1A2B]">— 울산365 일동 드림.</p>
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@ ABOUT ULSAN 365
           </h2>
           <div className="space-y-4 text-[15px] md:text-[17px] text-slate-600 leading-loose break-keep">
             <p>
-              <strong className="text-[#0F1A2B]">운영 주체</strong> — 울산 365 포탈정보는
+              <strong className="text-[#0F1A2B]">운영 주체</strong> — 울산365는
               울산 시민이 운영하는 비영리 공공안내 포털입니다.
               <strong className="text-[#0F1A2B]"> 울산광역시 및 공공기관의 공식 사이트가 아닙니다.</strong>
             </p>

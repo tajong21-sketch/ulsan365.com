@@ -22,7 +22,7 @@ function HeaderInner() {
   }, []);
 
   const menuItems = [
-    { name: '아시나요', path: '/about' },
+    { name: '울산365 소개', path: '/about' },
     { name: '복지 정보', path: '/blog?category=복지' },
     { name: '경제 정보', path: '/blog?category=경제' },
     { name: '생활 정보', path: '/blog?category=생활' },
@@ -162,7 +162,7 @@ function HeaderInner() {
             </div>
           ))}
           <div className="mt-12 text-center text-slate-500 text-sm">
-            © 2026 울산 아시나요 포털
+            © 2026 울산365
           </div>
         </div>
       </div>
