@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '홈페이지 이용약관 | 아시나요 울산',
+  title: '홈페이지 이용약관 | 울산365',
   robots: { index: false },
 };
 

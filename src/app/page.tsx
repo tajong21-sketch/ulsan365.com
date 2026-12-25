@@ -8,12 +8,12 @@ import GoogleAdSlot from '../components/GoogleAdSlot';
 import SafeImage from '../components/SafeImage';
 import HomeNoticePopup from '../components/HomeNoticePopup';
 
-export const metadata: Metadata = { title: '울산 생활정보 아시나요? | 복지·지원금·행사·생활정보 안내',
+export const metadata: Metadata = { title: '울산365 | 복지·지원금·행사·생활정보 안내',
   description:
     '울산광역시 시민을 위한 복지 혜택, 청년 지원금, 생활 꿀팁, 야간약국, 행사·관광 정보를 한눈에 정리한 지역 정보 포털입니다.',
   alternates: { canonical: '/', },
   keywords: ['울산 생활정보', '울산 지원금', '울산 복지', '울산 야간약국', '울산 행사', '울산 관광'],
-  openGraph: { title: '울산 생활정보 아시나요? | 복지·지원금·행사·생활정보 안내',
+  openGraph: { title: '울산365 | 복지·지원금·행사·생활정보 안내',
     description:
       '울산광역시 시민을 위한 복지 혜택, 청년 지원금, 생활 꿀팁, 야간약국, 행사·관광 정보를 한눈에 확인해 보세요.',
     url: absoluteUrl('/'),
@@ -464,8 +464,8 @@ export default function Home() { const allPosts = getAllPosts();
           </div>
           <div className="h-px w-24 bg-slate-800 my-2"></div>
           <p className="text-[15px] md:text-[17px] font-medium text-white leading-relaxed max-w-lg break-keep mx-auto mt-2">
-            © {currentYear} 울산 365 포탈정보. All rights reserved. <br/>
-            본 웹사이트는 울산시의 생활, 복지, 경제 정보를 시민들에게 알기 쉽게 전달하는 비영리 공공안내 포털입니다.
+            © {currentYear} 울산365. All rights reserved. <br/>
+            울산365는 울산 시민이 운영하는 비영리 공공안내 포털이며, 울산광역시 및 공공기관의 공식 사이트가 아닙니다. 문의: help@asinayo.org
           </p>
           <p className="text-[13px] md:text-[14px] font-medium text-slate-400 leading-relaxed max-w-lg break-keep mx-auto">
             울산광역시 및 공공기관의 공식 사이트가 아닙니다. 정보는 공식 발표를 바탕으로 정리하며,

@@ -37,8 +37,9 @@ function BlogListContent({ allPosts }: { allPosts: PostMeta[] }) { const searchP
 
       return matchesCategory && matchesSearch; }); }, [allPosts, categoryFilter, searchTerm]);
 
-  const featuredPosts = posts.slice(0, 8);
-  const listPosts = posts.slice(8);
+  const featuredPosts = posts.filter((post) => !post.isExpired).slice(0, 8);
+  const featuredSlugs = new Set(featuredPosts.map((post) => post.slug));
+  const listPosts = posts.filter((post) => !featuredSlugs.has(post.slug));
   const itemsPerPage = 5;
   const totalListPages = Math.ceil(listPosts.length / itemsPerPage);
   const paginatedListPosts = listPosts.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
@@ -136,7 +137,7 @@ function BlogListContent({ allPosts }: { allPosts: PostMeta[] }) { const searchP
           {listPosts.length > 0 && (
             <section>
               <div className="mb-5 border-b border-slate-200 pb-3">
-                <h2 className="text-[22px] md:text-[26px] font-black text-[#0F1A2B]">목록 리스트</h2>
+                <h2 className="text-[22px] md:text-[26px] font-black text-[#0F1A2B]">전체 목록</h2>
               </div>
 
               <div className="flex flex-col gap-2.5">
@@ -166,6 +167,7 @@ function BlogListContent({ allPosts }: { allPosts: PostMeta[] }) { const searchP
                             <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 font-semibold">
                               📅 {post.date}
                             </span>
+                            {post.isExpired ? (<span className="inline-flex rounded-full bg-slate-500 px-2 py-0.5 font-black text-white">접수 종료</span>) : null}
                             {(post.tags || []).slice(0, 2).map((tag) => (
                               <span key={tag} className="inline-flex rounded-full bg-slate-50 px-1.5 py-0.5 text-[9px] font-medium text-slate-500">
                                 #{tag}
