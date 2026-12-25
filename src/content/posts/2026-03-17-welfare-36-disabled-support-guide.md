@@ -1,20 +1,31 @@
 ---
 title: "울산 장애인 지원 서비스 한눈에 보기"
+date: "2026-03-17"
 pubDate: "2026-03-17"
-category: "복지 정보"
 summary: "울산 장애인 지원 서비스 한눈에 보기"
-draft: false
+category: 복지
+tags:
+  - 울산
+  - 복지
 ---
+
+![울산 장애인 지원 서비스 한눈에 보기 1](https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=1400)
 
 ## 왜 중요한가
 
 울산 장애인 지원 서비스 한눈에 보기는 울산 시민이 실제 생활에서 자주 찾는 정보입니다. 필요한 시점에 빠르게 확인하면 시간과 비용을 줄이는 데 도움이 됩니다.
 
+![울산 장애인 지원 서비스 한눈에 보기 2](https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80&w=1400)
+
 ## 핵심 내용
 
 - 신청 대상과 이용 조건을 먼저 확인합니다.
+
 - 온라인 또는 방문 절차를 미리 준비합니다.
+
 - 운영 시간, 필요 서류, 비용 여부를 함께 확인합니다.
+
+![울산 장애인 지원 서비스 한눈에 보기 3](https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=1400)
 
 ## 이렇게 활용하면 좋습니다
 

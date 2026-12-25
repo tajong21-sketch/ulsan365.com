@@ -1,20 +1,31 @@
 ---
 title: "울산 직업훈련 프로그램 신청 가이드"
+date: "2026-03-26"
 pubDate: "2026-03-26"
-category: "경제 정보"
 summary: "울산 직업훈련 프로그램 신청 가이드"
-draft: false
+category: 경제
+tags:
+  - 울산
+  - 경제
 ---
+
+![울산 직업훈련 프로그램 신청 가이드 1](https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1400)
 
 ## 왜 중요한가
 
 울산 직업훈련 프로그램 신청 가이드는 울산 시민이 실제 생활에서 자주 찾는 정보입니다. 필요한 시점에 빠르게 확인하면 시간과 비용을 줄이는 데 도움이 됩니다.
 
+![울산 직업훈련 프로그램 신청 가이드 2](https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1400)
+
 ## 핵심 내용
 
 - 신청 대상과 이용 조건을 먼저 확인합니다.
+
 - 온라인 또는 방문 절차를 미리 준비합니다.
+
 - 운영 시간, 필요 서류, 비용 여부를 함께 확인합니다.
+
+![울산 직업훈련 프로그램 신청 가이드 3](https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1400)
 
 ## 이렇게 활용하면 좋습니다
 
