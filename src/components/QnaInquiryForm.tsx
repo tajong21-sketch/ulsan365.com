@@ -6,19 +6,25 @@ export default function QnaInquiryForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [phone, setPhone] = useState('');
+  const [consent, setConsent] = useState(false);
   const [notice, setNotice] = useState('');
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (!consent) {
+      setNotice('개인정보 수집·이용에 동의해 주세요.');
+      return;
+    }
     if (!name.trim() || !email.trim() || !message.trim()) {
       setNotice('이름, 이메일, 문의 내용을 모두 입력해 주세요.');
       return;
     }
 
-    const subject = encodeURIComponent(`[아시나요 울산 문의] ${name}님의 질문`);
+    const subject = encodeURIComponent(`[울산365 문의] ${name}님의 질문`);
     const body = encodeURIComponent(
-      `이름: ${name}\n이메일: ${email}\n\n문의 내용:\n${message}\n\n--\n아시나요 울산 문의 폼에서 전송됨`
+      `이름: ${name}\n이메일: ${email}\n전화번호: ${phone}\n\n문의 내용:\n${message}\n\n--\n울산365 문의 폼에서 전송됨`
     );
 
     window.location.href = `mailto:help@asinayo.org?subject=${subject}&body=${body}`;
@@ -62,6 +68,10 @@ export default function QnaInquiryForm() {
       </div>
 
       <label className="mt-4 flex flex-col gap-2 text-[14px] font-semibold text-[#0F1A2B]">
+        전화번호 (선택)
+        <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="010-0000-0000" className="rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-[#C9A857] focus:ring-2 focus:ring-[#C9A857]/20" />
+      </label>
+      <label className="mt-4 flex flex-col gap-2 text-[14px] font-semibold text-[#0F1A2B]">
         문의 내용
         <textarea
           value={message}
@@ -72,6 +82,10 @@ export default function QnaInquiryForm() {
         />
       </label>
 
+      <label className="mt-4 flex items-start gap-2 text-[13px] leading-relaxed text-slate-600">
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
+        <span>이름·이메일·전화번호·문의 내용을 답변 목적으로 수집·이용하는 데 동의합니다. 수집한 정보는 1년간 보관 후 파기합니다. 자세한 내용은 개인정보처리방침을 확인해 주세요.</span>
+      </label>
       <div className="mt-5 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
         <p className="text-[13px] text-slate-500 break-keep">
           제출 시 메일 앱이 실행되며, 답변은 순차적으로 확인됩니다.

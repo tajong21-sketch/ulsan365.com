@@ -1,20 +1,31 @@
 ---
 title: "울산 청년 대상 행사 모아보기"
+date: "2026-04-14"
 pubDate: "2026-04-14"
-category: "행사·축제"
 summary: "울산 청년 대상 행사 모아보기"
-draft: false
+category: 행사
+tags:
+  - 울산
+  - 행사
 ---
+
+![울산 청년 대상 행사 모아보기 1](https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1400)
 
 ## 왜 중요한가
 
 울산 청년 대상 행사 모아보기는 울산 시민이 실제 생활에서 자주 찾는 정보입니다. 필요한 시점에 빠르게 확인하면 시간과 비용을 줄이는 데 도움이 됩니다.
 
+![울산 청년 대상 행사 모아보기 2](https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=1400)
+
 ## 핵심 내용
 
 - 신청 대상과 이용 조건을 먼저 확인합니다.
+
 - 온라인 또는 방문 절차를 미리 준비합니다.
+
 - 운영 시간, 필요 서류, 비용 여부를 함께 확인합니다.
+
+![울산 청년 대상 행사 모아보기 3](https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80&w=1400)
 
 ## 이렇게 활용하면 좋습니다
 

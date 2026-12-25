@@ -1,20 +1,31 @@
 ---
 title: "울산 보육·양육 지원금 정리"
+date: "2026-03-22"
 pubDate: "2026-03-22"
-category: "복지 정보"
 summary: "울산 보육·양육 지원금 정리"
-draft: false
+category: 복지
+tags:
+  - 울산
+  - 복지
 ---
+
+![울산 보육·양육 지원금 정리 1](https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=1400)
 
 ## 왜 중요한가
 
 울산 보육·양육 지원금 정리는 울산 시민이 실제 생활에서 자주 찾는 정보입니다. 필요한 시점에 빠르게 확인하면 시간과 비용을 줄이는 데 도움이 됩니다.
 
+![울산 보육·양육 지원금 정리 2](https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=1400)
+
 ## 핵심 내용
 
 - 신청 대상과 이용 조건을 먼저 확인합니다.
+
 - 온라인 또는 방문 절차를 미리 준비합니다.
+
 - 운영 시간, 필요 서류, 비용 여부를 함께 확인합니다.
+
+![울산 보육·양육 지원금 정리 3](https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&q=80&w=1400)
 
 ## 이렇게 활용하면 좋습니다
 
